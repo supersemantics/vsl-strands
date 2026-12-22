@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vsl-strands"
+version = "0.1.0"
+description = "Strands Agents (strands-agents) adapter for VSL (VERBA Specification Language) governance primitives -- implements vsl-core's VSLAdapter conformance contract."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    # vsl-core, published on PyPI as super-semantics-vsl (imported as vsl_core).
+    # vsl_strands also checks the installed version on import (needs >= 0.5.0).
+    "super-semantics-vsl>=0.5,<0.6",
+    # Needs the Interventions API (Agent(interventions=[...])). Tested against 1.70.0.
+    "strands-agents>=1.70.0,<2",
+]
+keywords = ["governance", "ai-safety", "guardrails", "strands-agents", "aws", "bedrock", "vsl", "verba"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Development Status :: 3 - Alpha",
+]
+
+[project.urls]
+Homepage = "https://github.com/supersemantics/vsl-strands"
+Repository = "https://github.com/supersemantics/vsl-strands"
+Changelog = "https://github.com/supersemantics/vsl-strands/blob/HEAD/CHANGELOG.md"
+Issues = "https://github.com/supersemantics/vsl-strands/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.23"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
