@@ -11,8 +11,8 @@ license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 dependencies = [
     # vsl-core, published on PyPI as super-semantics-vsl (imported as vsl_core).
-    # vsl_strands also checks the installed version on import (needs >= 0.5.0).
-    "super-semantics-vsl>=0.5,<0.6",
+    # vsl_strands also checks the installed version on import (needs >= 0.6.0).
+    "super-semantics-vsl>=0.6,<0.7",
     # Needs the Interventions API (Agent(interventions=[...])). Tested against 1.70.0.
     "strands-agents>=1.70.0,<2",
 ]

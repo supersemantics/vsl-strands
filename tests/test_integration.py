@@ -234,3 +234,14 @@ def test_compiling_default_gates_warns_about_nothing():
         warnings.simplefilter("error")
         _adapter.compile_invariant(_invariant(_passing))
         _adapter.compile_pre_node(_pre_node(_sufficient))
+
+
+@pytest.mark.parametrize("answer", ["false", "yes", 1, 0, None])
+async def test_a_rule_that_does_not_answer_true_or_false_stops_the_tool(answer):
+    async def rule(_: object):
+        return answer
+
+    handler = VSLToolGate({"refund": _adapter.compile_invariant(_invariant(rule))})
+    with pytest.raises(VSLGateError) as info:
+        await handler.before_tool_call(_Event("refund"))
+    assert isinstance(info.value.__cause__, TypeError)

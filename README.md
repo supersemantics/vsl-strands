@@ -2,13 +2,13 @@
 
 A [Strands Agents](https://strandsagents.com/) (`strands-agents`) adapter for [vsl-core](https://github.com/supersemantics/VSL-Core): implements `vsl_core.conformance.protocol.VSLAdapter` and provides `VSLToolGate`, a Strands Intervention handler that gates tool calls an `Agent` makes before they fire.
 
-Requires vsl-core 0.5.0 or later and strands-agents 1.70 or later.
+Requires vsl-core 0.6 and strands-agents 1.70 or later.
 
 Is:
 
 - A `VSLAdapter` implementation (`StrandsAdapter`) that passes `vsl_core.conformance.suite.run_conformance_suite` with an empty result.
 - `VSLToolGate`, an `InterventionHandler` whose `before_tool_call()` awaits the compiled gates before the tool runs, so each gate completes strictly before the guarded tool's side effect (F1 pre-commitment), and makes a denial abort the run fail-closed.
-- A home for vsl-core 0.5 governance specs: `Specification.compile()` hands a decision point's gates straight to `VSLToolGate`.
+- A home for vsl-core governance specs: `Specification.compile()` hands a decision point's gates straight to `VSLToolGate`.
 
 Is not:
 
@@ -120,7 +120,7 @@ Register `VSLToolGate` after any intervention that returns `Transform` on tool c
 
 ## Using a governance spec
 
-vsl-core 0.5's `vsl-governance.yaml` names decision points and the gates on each. Name a decision point after the tool it guards, and `Specification.compile()` gives you its gates, in the spec's order, ready for `VSLToolGate`:
+vsl-core's `vsl-governance.yaml` names decision points and the gates on each. Name a decision point after the tool it guards, and `Specification.compile()` gives you its gates, in the spec's order, ready for `VSLToolGate`:
 
 ```python
 from vsl_core.spec import build_spec
