@@ -179,4 +179,4 @@ The tests need no AWS credentials: `tests/test_real_agent.py` and `tests/test_sp
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE).
+Apache License 2.0. See [LICENSE](https://github.com/supersemantics/vsl-strands/blob/HEAD/LICENSE).
